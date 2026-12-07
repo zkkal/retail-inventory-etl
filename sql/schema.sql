@@ -1,0 +1,4 @@
+CREATE TABLE products (sku VARCHAR PRIMARY KEY, name VARCHAR NOT NULL, units_per_case INTEGER NOT NULL CHECK(units_per_case > 0), reorder_point INTEGER NOT NULL CHECK(reorder_point >= 0), unit_cost DECIMAL(12,2) NOT NULL CHECK(unit_cost >= 0), source_file VARCHAR NOT NULL, source_row INTEGER NOT NULL);
+CREATE TABLE sites (site VARCHAR PRIMARY KEY);
+CREATE TABLE inventory (sku VARCHAR REFERENCES products(sku), site VARCHAR REFERENCES sites(site), snapshot_date DATE, units INTEGER NOT NULL CHECK(units >= 0), source_file VARCHAR NOT NULL, source_row INTEGER NOT NULL, PRIMARY KEY(sku,site,snapshot_date));
+CREATE TABLE orders (order_id VARCHAR, line_id VARCHAR, sku VARCHAR NOT NULL REFERENCES products(sku), site VARCHAR NOT NULL REFERENCES sites(site), order_date DATE NOT NULL, units INTEGER NOT NULL CHECK(units > 0), source_file VARCHAR NOT NULL, source_row INTEGER NOT NULL, PRIMARY KEY(order_id,line_id));

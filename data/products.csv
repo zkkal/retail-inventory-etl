@@ -1,0 +1,5 @@
+sku,name,units_per_case,reorder_point,unit_cost
+ ab-101 ,USB Cable,12,30,4.50
+AB101,USB Cable,12,30,4.50
+CD-202,Keyboard,6,15,20
+EF-303,Mouse,10,20,12
