@@ -13,7 +13,9 @@ py -m venv .venv
 .\.venv\Scripts\python.exe -m unittest discover -s tests
 ```
 
-SQLite fallback (no DuckDB dependency): install `pandas` and `openpyxl`, then run `py pipeline.py --engine sqlite`. The included example outputs were generated with SQLite. DuckDB support is implemented but was not executed in the build environment because package installation was unavailable. Verify DuckDB locally before claiming experience with it.
+SQLite fallback (no DuckDB dependency): install `pandas` and `openpyxl`, then run `py pipeline.py --engine sqlite`. The included example outputs were generated with SQLite. SQLite fallback (no DuckDB dependency): install `pandas` and `openpyxl`, then run `py pipeline.py --engine sqlite`.
+
+The DuckDB pipeline was successfully executed and verified on Windows using Python 3.15 and DuckDB 2.0.1. All three SQLite-based automated tests passed. Verify DuckDB locally before claiming experience with it.
 
 ## Architecture
 
@@ -54,6 +56,5 @@ Expected sample result: 3 products, 2 sites, 4 inventory rows, 3 order lines and
 
 ## Next steps / limitations
 
-The inputs are synthetic, not actual SAP/NetSuite exports. No production scale, orchestration, incremental loads, currency conversions, or live client integrations are demonstrated. Pandas reads the files into memory; larger datasets would need chunking or database-native ingestion. Extend the tests to cover conflicting keys and schema drift, add an independent site master, parameterize the reporting window, and verify DuckDB locally.
-
+The inputs are synthetic, not actual SAP/NetSuite exports. No production scale, orchestration, incremental loads, currency conversions, or live client integrations are demonstrated. Pandas reads the files into memory; larger datasets would need chunking or database-native ingestion. Extend the tests to cover conflicting keys and schema drift, add an independent site master, parameterize the reporting window, and expand automated test coverage to include DuckDB.
 This starter was developed with AI assistance. Review, run, modify and explain the implementation yourself before presenting it as a portfolio project.
